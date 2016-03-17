@@ -34,8 +34,8 @@ USB Devices being plugged in generate an audit device with strings escaped.
 
 ##### Decoded:
 
-$ ausearch -ts today |grep AUDIT_DEVICE
-audit: type=AUDIT_DEVICE audit(1457334130.743:6): op="add" bus="usb" manufacturer="QEMU", product="QEMU USB STORAGE" devmajor="3" devminor="4" serial="4311031A"
+    $ ausearch -ts today |grep AUDIT_DEVICE
+    audit: type=AUDIT_DEVICE audit(1457334130.743:6): op="add" bus="usb" manufacturer="QEMU", product="QEMU USB     STORAGE" devmajor="3" devminor="4" serial="4311031A"
 
 ##### Encoded:
 
