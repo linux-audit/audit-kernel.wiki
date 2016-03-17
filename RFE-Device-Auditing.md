@@ -10,7 +10,6 @@ The kernel recognises devices being added and removed via the device_add ( drive
        if (dev->bus)
                 blocking_notifier_call_chain(&dev->bus->p->bus_notifier,
                                              BUS_NOTIFY_ADD_DEVICE, dev);
-
     device_del()
         if (dev->bus)
                 blocking_notifier_call_chain(&dev->bus->p->bus_notifier,
@@ -21,8 +20,10 @@ Hooking into this notifier chain and introspecting the dev nodes and push the da
 # Development Tasks
 
 1) Build out of tree kernel module for testing.
-   -> This was not possible due to some symbols not being exported for out of tree ( audit_log_untrustedstring )
-   -> This needs to be done -in- tree either as its own file or part of each subsystem.
+   * This was not possible due to some symbols not being exported for out of tree ( audit_log_untrustedstring )
+   * This needs to be done -in- tree either as its own file or part of each subsystem.
+
+2) Build this as part of the existing systems that use their own registrations systems.
 
 
 # Functional Testing and Verification
