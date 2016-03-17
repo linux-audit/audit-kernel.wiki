@@ -24,7 +24,7 @@ Hooking into this notifier chain and introspecting the dev nodes and push the da
 
 USB Devices being plugged in generate an audit device with strings escaped.
 
-# Example Audit Records
+#### Example Audit Records
 
 Decoded:
 
