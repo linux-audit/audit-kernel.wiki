@@ -1,22 +1,37 @@
 # Feature Description
 
-_TODO - an overview of the planned feature including the motivation for the change, e.g. what problem are you trying to solve?_
+The problem is that devices can be added or removed from a system and the audit subsystem may have no context or ability to know which device and its details for further auditing tasks.
+
 
 # Feature Design
 
-_TODO - a technical explanation of what you are changing to achieve this new functionality, it should be possible to write the code using the information in this section._
+The kernel recognises devices being added and removed via the device_add ( drivers/base/core.c ) function which delegates work to the relevant driver through a notifier callback chain.  
+
+       if (dev->bus)
+                blocking_notifier_call_chain(&dev->bus->p->bus_notifier,
+                                             BUS_NOTIFY_ADD_DEVICE, dev);
+
+Hooking into this notifier chain and introspecting the dev nodes and push the data into the audit subsystem.  Some subsystems have existing blocking notifier call chains, these may need to be used instead.
 
 # Development Tasks
 
-_TODO - a breakdown of the development process in stages, e.g. how will you go about implementing and gaining acceptance for this new functionality._
+1) Build out of tree kernel module for testing.
+   -> This was not possible due to some symbols not being exported for out of tree ( audit_log_untrustedstring )
+   -> This needs to be done -in- tree either as its own file or part of each subsystem.
+
 
 # Functional Testing and Verification
 
-_TODO - we need to be able to test/verify new functionality, document it in this section._
+USB Devices being plugged in generate an audit device with strings escaped.
 
 # Example Audit Records
 
-_TODO - if the new functionality includes new, or modified, audit records you should provide examples._
+Decoded:
+
+# ausearch -ts today |grep AUDIT_DEVICE
+audit: type=AUDIT_DEVICE audit(1457334130.743:6): op="add" bus="usb" manufacturer="QEMU", product="QEMU USB STORAGE" devmajor="3" devminor="4" serial="4311031A"
+
+Encoded:
 
 # Bugzilla and Issue Trackers
 
