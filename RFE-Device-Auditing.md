@@ -40,7 +40,7 @@ USB Devices being plugged in generate an audit device with strings escaped.
 
 ##### Encoded:
 
-   $ ausearch -ts today -i |grep AUDIT_DEVICE
+    $ ausearch -ts today -i |grep AUDIT_DEVICE
     type=AUDIT_DEVICE msg=audit(24/03/16 03:01:38.855:1414) : action=add manufacturer=SanDisk product=SanDisk Cruzer serial=4861121412120504 major=189 minor=2 bus=usb
 
 ###### Fields:
