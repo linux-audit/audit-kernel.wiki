@@ -15,6 +15,8 @@ The kernel recognises devices being added and removed via the device_add ( drive
                 blocking_notifier_call_chain(&dev->bus->p->bus_notifier,
                                              BUS_NOTIFY_DEL_DEVICE, dev);
 
+At the moment, some bus already have their own notification chain.  USB is prime example that already has an add example using usb_register_notify()
+
 Hooking into this notifier chain and introspecting the dev nodes and push the data into the audit subsystem.  Some subsystems have existing blocking notifier call chains, these may need to be used instead.
 
 # Development Tasks
@@ -35,9 +37,12 @@ USB Devices being plugged in generate an audit device with strings escaped.
 ##### Decoded:
 
     $ ausearch -ts today |grep AUDIT_DEVICE
-    audit: type=AUDIT_DEVICE audit(1457334130.743:6): op="add" bus="usb" manufacturer="QEMU", product="QEMU USB     STORAGE" devmajor="3" devminor="4" serial="4311031A"
+    type=AUDIT_DEVICE msg=audit(1458748898.855:1414): action=add manufacturer="SanDisk" product=53616E4469736B204372757A6572 serial="4861121412120504" major=189 minor=2 bus=usb
 
 ##### Encoded:
+
+   $ ausearch -ts today -i |grep AUDIT_DEVICE
+type=AUDIT_DEVICE msg=audit(24/03/16 03:01:38.855:1414) : action=add manufacturer=SanDisk product=SanDisk Cruzer serial=4861121412120504 major=189 minor=2 bus=usb
 
 # Bugzilla and Issue Trackers
 
