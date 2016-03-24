@@ -27,7 +27,6 @@ Hooking into this notifier chain and introspecting the dev nodes and push the da
 
 2) Build this as part of the existing systems that use their own registrations systems.
 
-
 # Functional Testing and Verification
 
 USB Devices being plugged in generate an audit device with strings escaped.
@@ -42,7 +41,16 @@ USB Devices being plugged in generate an audit device with strings escaped.
 ##### Encoded:
 
    $ ausearch -ts today -i |grep AUDIT_DEVICE
-type=AUDIT_DEVICE msg=audit(24/03/16 03:01:38.855:1414) : action=add manufacturer=SanDisk product=SanDisk Cruzer serial=4861121412120504 major=189 minor=2 bus=usb
+    type=AUDIT_DEVICE msg=audit(24/03/16 03:01:38.855:1414) : action=add manufacturer=SanDisk product=SanDisk Cruzer serial=4861121412120504 major=189 minor=2 bus=usb
+
+###### Fields:
+
+* action: [add|delete] The action that the kernel is taking to the device.
+* manufacturer : A String provided by the device, may be omitted if blank or not provided.
+* product: A String value of the provided USB device.
+* serial: A String value may include any valid ascii character.  
+* major: A numeric value of the the major number of the device being added.
+* minor: A numeric value of the minor number of the device being added.
 
 # Bugzilla and Issue Trackers
 
