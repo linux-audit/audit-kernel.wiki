@@ -46,9 +46,9 @@ USB Devices being plugged in generate an audit device with strings escaped.
 ###### Fields:
 
 * action: [add|delete] The action that the kernel is taking to the device.
-* manufacturer : A String provided by the device, may be omitted if blank or not provided.
-* product: A String value of the provided USB device.
-* serial: A String value may include any valid ascii character.  
+* manufacturer : A String provided by the device, may be omitted if blank or not provided or unknown.
+* product: A String value of the provided USB device, may be omitted if blank or not provided or unknown.
+* serial: A String value may include any valid ascii character,  may be omitted if blank or not provided or unknown.
 * major: A numeric value of the the major number of the device being added.
 * minor: A numeric value of the minor number of the device being added.
 
