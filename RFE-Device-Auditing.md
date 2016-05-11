@@ -17,7 +17,9 @@ The initial release / design hooked into the bus notifier chain in the relevant 
                 blocking_notifier_call_chain(&dev->bus->p->bus_notifier,
                                              BUS_NOTIFY_DEL_DEVICE, dev);
 
-At the moment, some bus already have their own notification chain.  USB is prime example that already has an add example using usb_register_notify(), not all subsystems have such a nice hook function to inject notifier hooks, because of this we must iterate through all bus notifiers and hook into each of the available bus notifiers.
+At the moment, some buses already have their own notification chain.  USB is prime example that already has an add example using usb_register_notify(), not all subsystems have such a nice hook function to inject notifier hooks.
+
+It is likely that we will need to hook both the general device layer, in order to catch all device events, as well as some critical upper layer buses such as USB, in order to capture bus specific metadata.  It is unclear at this point if this will result in multiple audit records per event, or if the general and bus specific data can be recorded in a single record.
 
 # Development Tasks
 
