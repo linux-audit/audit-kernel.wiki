@@ -55,9 +55,9 @@ USB Devices being plugged in generate an audit device with strings escaped.
 ##### Current status:
 * Patch has been submitted to upstream linux-usb and audit mailing lists:
 * Patch comments:
-** Make it more generic
-** Fine if its 'Just for being eyeballed' for admins.
-** Output setup a sysctl/kernel parameter for those who want runtime disabling.
+ ** Make it more generic
+ ** Fine if its 'Just for being eyeballed' for admins.
+ ** Output setup a sysctl/kernel parameter for those who want runtime disabling.
 
 ##### Next steps:
 * Hook into the generic bus/add notifier iterating through the kobj bus list.
