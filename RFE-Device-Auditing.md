@@ -6,6 +6,8 @@ The problem is that devices can be added or removed from a system and the audit 
 
 The kernel recognises devices being added and removed via the device_add ( drivers/base/core.c ) function which delegates work to the relevant driver through a notifier callback chain.  
 
+The initial release / design hooked into the bus notifier chain in the relevant functions:
+
     device_add()
        if (dev->bus)
                 blocking_notifier_call_chain(&dev->bus->p->bus_notifier,
@@ -15,9 +17,7 @@ The kernel recognises devices being added and removed via the device_add ( drive
                 blocking_notifier_call_chain(&dev->bus->p->bus_notifier,
                                              BUS_NOTIFY_DEL_DEVICE, dev);
 
-At the moment, some bus already have their own notification chain.  USB is prime example that already has an add example using usb_register_notify()
-
-Hooking into this notifier chain and introspecting the dev nodes and push the data into the audit subsystem.  Some subsystems have existing blocking notifier call chains, these may need to be used instead.
+At the moment, some bus already have their own notification chain.  USB is prime example that already has an add example using usb_register_notify(), not all subsystems have such a nice hook function to inject notifier hooks, because of this we must iterate through all bus notifiers and hook into each of the available bus notifiers.
 
 # Development Tasks
 
@@ -57,11 +57,12 @@ USB Devices being plugged in generate an audit device with strings escaped.
 * Patch comments:
 ** Make it more generic
 ** Fine if its 'Just for being eyeballed' for admins.
-** Might be too noisy, setup a sysctl/kernel parameter for those who want runtime disabling.
+** Output setup a sysctl/kernel parameter for those who want runtime disabling.
 
 ##### Next steps:
 * Hook into the generic bus/add notifier iterating through the kobj bus list.
 * Create a table for other device types that can hook into the same exported fields. 
+* Create a sysctl to enable this at runtime/boot time.
 
 # Bugzilla and Issue Trackers
 
