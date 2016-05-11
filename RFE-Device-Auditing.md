@@ -1,6 +1,6 @@
 # Feature Description
 
-The problem is that devices can be added or removed from a system and the audit subsystem may have no context or ability to know which device and its details for further auditing tasks.
+Add new audit events for general device addition and removal so that administrators can track removable device usage as well as changes to the non-removable devices over time, e.g. asset inventory.
 
 # Feature Design
 
