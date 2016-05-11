@@ -53,10 +53,11 @@ USB Devices being plugged in generate an audit device with strings escaped.
 * minor: A numeric value of the minor number of the device being added.
 
 ##### Current status:
-* Patch has been submitted to upstream linux-usb and audit mailing lists
+* Patch has been submitted to upstream linux-usb and audit mailing lists:
 * Patch comments:
 ** Make it more generic
 ** Fine if its 'Just for being eyeballed' for admins.
+** Might be too noisy, setup a sysctl/kernel parameter for those who want runtime disabling.
 
 ##### Next steps:
 * Hook into the generic bus/add notifier iterating through the kobj bus list.
