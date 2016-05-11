@@ -52,6 +52,11 @@ USB Devices being plugged in generate an audit device with strings escaped.
 * major: A numeric value of the the major number of the device being added.
 * minor: A numeric value of the minor number of the device being added.
 
+##### Next steps:
+
+Create a table for other device types that can hook into the same exported fields. 
+
+
 # Bugzilla and Issue Trackers
 
 [GH/audit-kernel #1](https://github.com/linux-audit/audit-kernel/issues/1)
