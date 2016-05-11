@@ -33,7 +33,7 @@ It is likely that we will need to hook both the general device layer, in order t
 
 USB Devices being plugged in generate an audit device with strings escaped.
 
-#### Example Audit Records
+#### Example Audit Records (single record per event)
 
 ##### Decoded:
 
