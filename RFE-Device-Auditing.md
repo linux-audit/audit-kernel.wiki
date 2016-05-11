@@ -52,10 +52,15 @@ USB Devices being plugged in generate an audit device with strings escaped.
 * major: A numeric value of the the major number of the device being added.
 * minor: A numeric value of the minor number of the device being added.
 
+##### Current status:
+* Patch has been submitted to upstream linux-usb and audit mailing lists
+* Patch comments:
+** Make it more generic
+** Fine if its 'Just for being eyeballed' for admins.
+
 ##### Next steps:
-
-Create a table for other device types that can hook into the same exported fields. 
-
+* Hook into the generic bus/add notifier iterating through the kobj bus list.
+* Create a table for other device types that can hook into the same exported fields. 
 
 # Bugzilla and Issue Trackers
 
