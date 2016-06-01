@@ -1,6 +1,6 @@
 # Feature Description
 
-_TODO - an overview of the planned feature including the motivation for the change, e.g. what problem are you trying to solve?_
+_TODO - an overview of the planned feature including the motivation for the change.  What problem are you trying to solve?  Who will benefit from this change?  What is the scope of the problem (and solution)?  Other than the problem you are solving, are there any other benefits to this change?_
 
 # Feature Design
 
