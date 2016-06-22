@@ -24,5 +24,5 @@ No change to existing audit records.
 
 # Bugzilla and Issue Trackers
 
-https://github.com/linux-audit/audit-kernel/issues/4
+https://github.com/linux-audit/audit-kernel/issues/4  
 https://github.com/linux-audit/audit-testsuite/pull/22
