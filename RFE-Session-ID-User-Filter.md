@@ -4,13 +4,13 @@ Add the ability to add user rules to filter audit messages based on session ID s
 
 # Feature Design
 
-The session ID is in the netlink credentials coming from user space. They just didn't get added to the user filter when they were added to netlink.  Add it.
+The session ID is in the netlink credentials coming from user space. They just didn't get added to the user filter when they were added to netlink.  Add it.  Similar to loginuid set, we will also need a new sessionID set flag to avoid depending on an in-band value to indicate this.
 
 # Development Tasks
 
-In the kernel, define AUDIT_SESSIONID in the uapi, allow it to user filter rules to pass valid field checks including session ID, store the session ID field with the rule, and add a comparisson with the current task based on the session ID in the user filter.
+In the kernel, define AUDIT_SESSIONID in the uapi, allow it to user filter rules to pass valid field checks including session ID, store the session ID field with the rule, and add a comparisson with the current task based on the session ID in the user filter.  Define AUDIT_SESSIONID_SET to indicate whether or not the sessionID is set.
 
-Define sessionid in userspace based on AUDIT_SESSIONID macro from the uapi.
+Define sessionid and sessionid_set in userspace based on AUDIT_SESSIONID and AUDIT_SESSIONID_SET macros from the uapi.
 
 Develop a test script.
 
