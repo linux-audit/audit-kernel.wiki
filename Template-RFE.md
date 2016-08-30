@@ -14,6 +14,10 @@ _TODO - a breakdown of the development process in stages, e.g. how will you go a
 
 _TODO - we need to be able to test/verify new functionality, document it in this section._
 
+# Example Usage
+
+_TODO - we need to provide examples on how to use this new functionality._
+
 # Example Audit Records
 
 _TODO - if the new functionality includes new, or modified, audit records you should provide examples._
