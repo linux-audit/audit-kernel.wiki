@@ -26,9 +26,9 @@ No change to existing audit records.
 
 To create a filter on sessionID or whether or not the sessionID is set, use one of the following:
 
-`auditctl -a always,exit -F arch=b64 -F path=/tmp/sessionid_test -F sessionid=2 ``-k sessionid2`
+`auditctl -a always,exit -F arch=b64 -F path=/tmp/sessionid_test -F sessionid=2 -k sessionid2`
 
-`auditctl -a always,exit -F arch=b64 -F path=/tmp/sessionid_set_test -F sessionid_set=1 ``-k sessionid_set`
+`auditctl -a always,exit -F arch=b64 -F path=/tmp/sessionid_set_test -F sessionid_set=1 -k sessionid_set`
 	
 To trigger these examples, use:
 
