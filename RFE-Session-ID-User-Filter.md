@@ -18,10 +18,6 @@ Develop a test script.
 
 Test that user filter rules can be successfully added based on session ID and that audit user messages can be filtered based on the session ID.
 
-# Example Audit Records
-
-No change to existing audit records.
-
 # Example Usage
 
 To create a filter on sessionID or whether or not the sessionID is set, use one of the following:
@@ -45,7 +41,11 @@ and to search for whether or not sessionID is set, use one of:
 `ausearch -i --sessionid_set 1`
 
 `ausearch -i -k sessionid_set`
-	
+
+# Example Audit Records
+
+No change to existing audit records.
+
 # Bugzilla and Issue Trackers
 
 https://github.com/linux-audit/audit-kernel/issues/4  
