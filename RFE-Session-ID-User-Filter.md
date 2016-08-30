@@ -22,7 +22,7 @@ Test that user filter rules can be successfully added based on session ID and th
 
 No change to existing audit records.
 
-# Example command usage
+# Example Usage
 
 To create a filter on sessionID or whether or not the sessionID is set, use one of the following:
 
