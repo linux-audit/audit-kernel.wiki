@@ -10,9 +10,15 @@ The session ID is in the netlink credentials coming from user space. They just d
 
 In the kernel, define AUDIT_SESSIONID in the uapi, allow it to user filter rules to pass valid field checks including session ID, store the session ID field with the rule, and add a comparisson with the current task based on the session ID in the user filter.
 
+* https://github.com/linux-audit/audit-kernel/issues/4
+
 Define sessionid in userspace based on AUDIT_SESSIONID macro from the uapi.
 
+* https://github.com/linux-audit/audit-userspace/commit/5d89887f279482d80de9d06a868c50819794c1b0
+
 Develop a test script.
+
+* https://github.com/linux-audit/audit-testsuite/pull/22
 
 # Functional Testing and Verification
 
