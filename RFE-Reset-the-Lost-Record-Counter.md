@@ -8,11 +8,11 @@ It would be easier for them if the cron job generating their daily report issues
 
 # Feature Design
 
-Implement the AUDIT_STATUS_LOST flag to the AUDIT_SET command, returning the positive lost value before atomic reset, and generating an audit log message of type LOST_RESET similar to a CONFIG_CHANGE message with "lost=0" as the changed value and "old=" containing the value before reset.  The AUDIT_STATUS_LOST flag must be exclusive or the command is ignored.
+Implement the AUDIT_STATUS_LOST flag to the AUDIT_SET command, returning the positive lost value before atomic reset, and generating an audit log message of type CONFIG_CHANGE message with "lost=0" as the changed value and "old=" containing the value before reset.  The AUDIT_STATUS_LOST flag must be exclusive or the command is ignored.
 
 Add the "--lost_reset" option to auditctl to send the AUDIT_SET command with the AUDIT_STATUS_LOST flag to trigger a lost reset and read the positive return value representing the lost value.
 
-Add interpreters for the new LOST_RESET record type.
+Add interpreters for the new lost= field in the CONFIG_CHANGE record type.
 
 # Development Tasks
 
@@ -26,7 +26,7 @@ Add interpreters for the new LOST_RESET record type.
 2. Since it is zero, provoke some lost messages with any number of the following: set the number of buffers low (<32); stop the audit daemon; generate traffic with a rule of your choice; restart the audit daemon; check for a non-zero "lost" value from "auditctl -s"
 3. Send the command "auditctl --lost_reset" and check for a non-zero "lost" value from 1 or 2.
 4. Send the command "auditctl -s" and check for a "lost" value of zero
-5. Check the audit logs for a "LOST_RESET" record containing "lost=0" and the non-zero "old=xxx" value from 1 or 2.
+5. Check the audit logs for a "CONFIG_CHANGE" record containing "lost=0" and the non-zero "old=xxx" value from 1 or 2.
 
 # Example Usage
 
@@ -36,9 +36,9 @@ auditctl --lost_reset
 
 # Example Audit Records
 
-The new audit record type "LOST_RESET" is introduced:
+The new audit record field lost= in message type "CONFIG_CHANGE" is introduced:
 
-type=LOST_RESET msg=audit(1481792060.384:345390480): lost=0 old=66 auid=0 ses=1 subj=unconfined_u:unconfined_r:unconfined_t:s0-s0:c0.c1023 res=1
+type=CONFIG_CHANGE msg=audit(1481792060.384:345390480): lost=0 old=66 auid=0 ses=1 subj=unconfined_u:unconfined_r:unconfined_t:s0-s0:c0.c1023 res=1
 
 # Bugzilla and Issue Trackers
 
