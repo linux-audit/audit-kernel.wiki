@@ -1,27 +1,35 @@
 # Feature Description
 
-_TODO - an overview of the planned feature including the motivation for the change.  What problem are you trying to solve?  Who will benefit from this change?  What is the scope of the problem (and solution)?  Other than the problem you are solving, are there any other benefits to this change?_
+System administrators monitoring the audit logs want to know what module was loaded during an `init_module` system call.  Currently the only hint is the PROCTITLE line and that won't help if a binary other than `insmod(8)` or `modprobe(8)` are used that get their module list elsewhere than the command line, or the user deliberately obfuscates the PROCTITLE.  This will require a kernel change to implement a new audit auxiliary record type to the syscall record and modifications to the userspace audit tools to recognize the new auxiliary record type.
 
 # Feature Design
 
-_TODO - a technical explanation of what you are changing to achieve this new functionality, it should be possible to write the code using the information in this section._
+- Create a new kernel function `audit_log_init_module()` called from `load_module()` adding a new auxiliary record type `AUDIT_MODULE_INIT` reporting the value of `mod->name` in an encoded `name=` field.
+- May add other fields (tainted? version? args?)
+- Add userspace support to recognize the `AUDIT_MODULE_INIT` auxiliary record type to the `AUDIT_SYSCALL` record type.
 
 # Development Tasks
 
-_TODO - a breakdown of the development process in stages, e.g. how will you go about implementing and gaining acceptance for this new functionality._
+- Develop an RFC kernel patch to post upstream.
+- Iterate until accepted.
+- Develop userspace patch to parse new record.
 
-# Functional Testing and Verification
+# Functional Testing and Verification, and Example Usage
 
-_TODO - we need to be able to test/verify new functionality, document it in this section._
+1. Add "`-a always,exit -F arch=x86_64 -S init_module -F key=mod-load`" to the audit rules
+2. Reboot the system
+3. Run '`ausearch --start today -k mod-load -i | less`'
 
-# Example Usage
-
-_TODO - we need to provide examples on how to use this new functionality._
+This should result in audit syscall init_module events with the following records:
+`type=PROCTITLE msg=audit(01/19/2017 20:49:06.317:159) : proctitle=/sbin/modprobe mymodule`
+`type=MODULE_LOAD msg=audit(01/19/2017 20:49:06.317:159) : name=mymodule`
+`type=SYSCALL msg=audit(01/19/2017 20:49:06.317:159) : arch=x86_64 syscall=init_module success=yes exit=0 a0=0x55c54f292980 a1=0xcfb3 a2=0x55c54dcfb106 a3=0x0 items=0 ppid=61 pid=561 auid=unset uid=root gid=root euid=root suid=root fsuid=root egid=root sgid=root fsgid=root tty=(none) ses=unset comm=modprobe exe=/usr/bin/kmod subj=system_u:system_r:insmod_t:s0 key=mod-load`
 
 # Example Audit Records
 
-_TODO - if the new functionality includes new, or modified, audit records you should provide examples._
+This new auxiliary record is added to the SYSCALL record:
+`type=MODULE_LOAD msg=audit(01/19/2017 20:49:06.317:159) : name=mymodule`
 
 # Bugzilla and Issue Trackers
 
-_TODO - links to the related GitHub issue and any other external trackers._
+[RFE: record the module name passed to init_module(2)](https://github.com/linux-audit/audit-kernel/issues/7)
