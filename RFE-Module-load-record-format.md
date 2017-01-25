@@ -20,14 +20,14 @@ System administrators monitoring the audit logs want to know what module was loa
 2. Reboot the system
 3. Run '`ausearch --start today -k mod-load -i | less`'
 
-This should result in audit syscall init_module events with the following records:
-`type=PROCTITLE msg=audit(01/19/2017 20:49:06.317:159) : proctitle=/sbin/modprobe mymodule`
-`type=MODULE_LOAD msg=audit(01/19/2017 20:49:06.317:159) : name=mymodule`
+This should result in audit syscall init_module events with the following records:    
+`type=PROCTITLE msg=audit(01/19/2017 20:49:06.317:159) : proctitle=/sbin/modprobe mymodule`    
+`type=MODULE_LOAD msg=audit(01/19/2017 20:49:06.317:159) : name=mymodule`    
 `type=SYSCALL msg=audit(01/19/2017 20:49:06.317:159) : arch=x86_64 syscall=init_module success=yes exit=0 a0=0x55c54f292980 a1=0xcfb3 a2=0x55c54dcfb106 a3=0x0 items=0 ppid=61 pid=561 auid=unset uid=root gid=root euid=root suid=root fsuid=root egid=root sgid=root fsgid=root tty=(none) ses=unset comm=modprobe exe=/usr/bin/kmod subj=system_u:system_r:insmod_t:s0 key=mod-load`
 
 # Example Audit Records
 
-This new auxiliary record is added to the SYSCALL record:
+This new auxiliary record is added to the SYSCALL record:    
 `type=MODULE_LOAD msg=audit(01/19/2017 20:49:06.317:159) : name=mymodule`
 
 # Bugzilla and Issue Trackers
