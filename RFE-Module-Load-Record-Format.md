@@ -4,15 +4,16 @@ System administrators monitoring the audit logs want to know what module was loa
 
 # Feature Design
 
-- Create a new kernel function `audit_module_init()` called from `load_module()` storing the module name in the audit_context, then reporting it at syscall exit by adding a new auxiliary record type `AUDIT_MODULE_INIT` reporting the value of `mod->name` in an encoded `name=` field.
-- May add other fields (version? args?)
-- Add userspace support to recognize the `AUDIT_MODULE_INIT` auxiliary record type to the `AUDIT_SYSCALL` record type.
+- Create a new kernel function `audit_log_kern_module()` called from `load_module()` storing the module name in the audit_context, then reporting it at syscall exit by adding a new auxiliary record type `AUDIT_KERN_MODULE` reporting the value of `mod->name` in an encoded `name=` field.
+- May add other fields (args?) not necessary at this time.
+- Add userspace support to recognize the `AUDIT_KERN_MODULE` auxiliary record type to the `AUDIT_SYSCALL` record type.
 
 # Development Tasks
 
 - Develop an RFC kernel patch to post upstream.
 - Iterate until accepted.
 - Develop userspace patch to parse new record.
+- Develop audit-testsuite acceptance test
 
 # Functional Testing and Verification, and Example Usage
 
@@ -22,13 +23,13 @@ System administrators monitoring the audit logs want to know what module was loa
 
 This should result in audit syscall init_module events with the following records:    
 `type=PROCTITLE msg=audit(01/19/2017 20:49:06.317:159) : proctitle=/sbin/modprobe mymodule`    
-`type=MODULE_INIT msg=audit(01/19/2017 20:49:06.317:159) : name=mymodule`    
+`type=KERN_MODULE msg=audit(01/19/2017 20:49:06.317:159) : name=mymodule`    
 `type=SYSCALL msg=audit(01/19/2017 20:49:06.317:159) : arch=x86_64 syscall=init_module success=yes exit=0 a0=0x55c54f292980 a1=0xcfb3 a2=0x55c54dcfb106 a3=0x0 items=0 ppid=61 pid=561 auid=unset uid=root gid=root euid=root suid=root fsuid=root egid=root sgid=root fsgid=root tty=(none) ses=unset comm=modprobe exe=/usr/bin/kmod subj=system_u:system_r:insmod_t:s0 key=mod-load`
 
 # Example Audit Records
 
 This new auxiliary record is added to the SYSCALL record:    
-`type=MODULE_INIT msg=audit(01/19/2017 20:49:06.317:159) : name=mymodule`
+`type=KERN_MODULE msg=audit(01/19/2017 20:49:06.317:159) : name=mymodule`
 
 # Bugzilla and Issue Trackers
 
