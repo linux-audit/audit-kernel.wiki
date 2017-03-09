@@ -39,6 +39,14 @@ For unloading:
 
 This should result in audit syscall delete_module events with the following records:
 
+    type=PROCTITLE msg=audit(03/09/2017 07:14:50.374:238) : proctitle=/sbin/rmmod mymodule
+    type=KERN_MODULE msg=audit(03/09/2017 07:14:50.374:238) : name=mymodule
+    type=SYSCALL msg=audit(03/09/2017 07:14:50.374:238) : arch=x86_64
+      syscall=delete_module success=yes exit=0 a0=0x55fdf8a10268 a1=0x800 a2=0xa a3=0x7f19deb1e6c0
+      items=0 ppid=1249 pid=1266 auid=root uid=root gid=root euid=root suid=root fsuid=root
+      egid=root sgid=root fsgid=root tty=ttyS0 ses=1 comm=rmmod exe=/usr/bin/kmod
+      subj=unconfined_u:unconfined_r:unconfined_t:s0-s0:c0.c1023 key=testsuite-1489061681-syuQAWSx-unload
+
 # Example Audit Records
 
 This new auxiliary record is added to the SYSCALL record:    
