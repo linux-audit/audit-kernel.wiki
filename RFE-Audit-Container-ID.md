@@ -42,10 +42,22 @@ The audit container identifier will need to be reaped from all implicated namesp
 
 Provide a new field `AUDIT_CONTID` to specify an audit container identifier to use for filtering events.
 
+Since a process in a container could potentially signal the audit daemon (reconfig, terminate, roll log, resume), that audit container identifier information should be made available to the audit daemon to report the full provenance of the signal.  It is not possible to add it to the existing audit_signal_info struct without causing a kABI change.  Introduce a new audit message type AUDIT_SIGNAL_INFO2 using a new audit_sig_info2 struct to be able to transfer this information from kernel to userspace.
+
+#define AUDIT_SIGNAL_INFO2     1021    /* auditd signal sender info */
+
+struct audit_sig_info2 {
+       uid_t           uid;
+       pid_t           pid;
+       uint64_t        cid;
+       char            ctx[0];
+};
+
 # Development Tasks
 
 - Implement the audit container identifier registration process including reporting the initiation of a container and reporting the audit container identifier involved in audit events.
 - Implement an audit filter to select or exclude events based on specific audit container identifier.
+- Implement a new message type to convey the audit container identifier of the task signalling the daemon.
 - Implement namespace tagging and reporting of audit container identifier lists potentially involved based on process namespace membership.
 - Implement userspace changes to support the three above.
 - Develop an automated acceptance test to verify all of the above.
@@ -60,6 +72,7 @@ Provide a new field `AUDIT_CONTID` to specify an audit container identifier to u
 - A registration to a process with threads should fail with `EALREADY`.
 - A registration to a process that has already been registered (not inherited) should fail with `EEXIST`.
 - The child of a process with an audit container identifier should have inherited its audit container identifier.
+- A process with an audit container identifier that signals the audit daemon should have that audit container identifier reported in the signal report.
 - A packet that triggers a `NETFILTER_PKT` event in a net namespace should have one `CONTAINER` record for each unique audit container identifier represented by processes in that net namespace.
 
 # Example Usage
